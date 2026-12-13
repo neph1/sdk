@@ -6,10 +6,17 @@
     <description>Builds, tests, and runs the project com.jme3.gde.materials.</description>
     <import file="nbproject/build-impl.xml"/>
 
-    <target name="print-test-cp" depends="init,test-init">
+    <target name="print-test-cp" depends="test-build">
         <pathconvert refid="test.unit.run.cp" property="run.cp.print" setonempty="false"/>
         <pathconvert refid="test.unit.lib.cp" property="lib.cp.print" setonempty="false"/>
         <echo message="RUNCP=${run.cp.print}"/>
         <echo message="LIBCP=${lib.cp.print}"/>
+        <available classname="junit.framework.JUnit4TestAdapter" classpathref="test.unit.run.cp" property="junit4.present"/>
+        <echo message="JUNIT4_PRESENT=${junit4.present}"/>
+        <echo message="TEST_INCLUDES=${test.includes}"/>
+        <echo message="CLASSES_DIR=${build.test.unit.classes.dir}"/>
+        <fileset id="test.classes" dir="${build.test.unit.classes.dir}" includes="${test.includes}"/>
+        <pathconvert refid="test.classes" property="test.classes.print" setonempty="false"/>
+        <echo message="TEST_CLASSES=${test.classes.print}"/>
     </target>
 </project>
