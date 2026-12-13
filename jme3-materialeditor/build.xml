@@ -6,17 +6,18 @@
     <description>Builds, tests, and runs the project com.jme3.gde.materials.</description>
     <import file="nbproject/build-impl.xml"/>
 
-    <target name="print-test-cp" depends="test-build">
-        <pathconvert refid="test.unit.run.cp" property="run.cp.print" setonempty="false"/>
-        <pathconvert refid="test.unit.lib.cp" property="lib.cp.print" setonempty="false"/>
-        <echo message="RUNCP=${run.cp.print}"/>
-        <echo message="LIBCP=${lib.cp.print}"/>
-        <available classname="junit.framework.JUnit4TestAdapter" classpathref="test.unit.run.cp" property="junit4.present"/>
-        <echo message="JUNIT4_PRESENT=${junit4.present}"/>
-        <echo message="TEST_INCLUDES=${test.includes}"/>
-        <echo message="CLASSES_DIR=${build.test.unit.classes.dir}"/>
-        <fileset id="test.classes" dir="${build.test.unit.classes.dir}" includes="${test.includes}"/>
-        <pathconvert refid="test.classes" property="test.classes.print" setonempty="false"/>
-        <echo message="TEST_CLASSES=${test.classes.print}"/>
+    <!--run unit tests in the current VM: the harness default forks per test, and the forked
+        classpath loses the junit4 library, so tests are misdetected as JUnit 3 ("No tests found)-->
+    <target name="test" depends="test-build" if="exists.test.unit.src.dir">
+        <mkdir dir="${build.test.unit.results.dir}"/>
+        <junit showoutput="true" fork="false" failureproperty="tests.failed" errorproperty="tests.failed" filtertrace="${test.filter.trace}">
+            <batchtest todir="${build.test.unit.results.dir}">
+                <fileset dir="${build.test.unit.classes.dir}" includes="**/*Test.class" excludes="${test.excludes}"/>
+            </batchtest>
+            <classpath refid="test.unit.run.cp"/>
+            <formatter type="brief" usefile="false"/>
+            <formatter type="xml"/>
+        </junit>
+        <fail if="tests.failed" unless="-do.continue.after.failing.tests">Some tests failed; see details above.</fail>
     </target>
 </project>
