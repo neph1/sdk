@@ -7,7 +7,9 @@
     <import file="nbproject/build-impl.xml"/>
 
     <target name="print-test-cp" depends="init,test-init">
-        <echo message="RUNCP=${test.unit.run.cp}"/>
-        <echo message="LIBCP=${test.unit.lib.cp}"/>
+        <pathconvert refid="test.unit.run.cp" property="run.cp.print" setonempty="false"/>
+        <pathconvert refid="test.unit.lib.cp" property="lib.cp.print" setonempty="false"/>
+        <echo message="RUNCP=${run.cp.print}"/>
+        <echo message="LIBCP=${lib.cp.print}"/>
     </target>
 </project>
