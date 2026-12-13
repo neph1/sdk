@@ -661,6 +661,13 @@ tasks.register('run') {
     }
 }
 
+tasks.register('testSdk') {
+    dependsOn buildSdk
+    doLast {
+        ant.ant(dir: ".", antfile: "build.xml", target: "test")
+    }
+}
+
 tasks.register('cleanSdk') {
     doLast {
         ant.ant(dir: ".", antfile: "build.xml", target: "clean")
