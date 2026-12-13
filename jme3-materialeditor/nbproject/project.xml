@@ -231,6 +231,7 @@
                     <test-dependency>
                         <code-name-base>org.netbeans.libs.junit4</code-name-base>
                         <compile-dependency/>
+                        <run-dependency/>
                     </test-dependency>
                 </test-type>
             </test-dependencies>
