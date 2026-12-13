@@ -70,10 +70,8 @@ dependencies {
     optlibs dep("com.github.stephengold:Wes:0.8.3", true, true)
     testdatalibs dep("org.jmonkeyengine:jme3-testdata:$jmeTestDataTag", false, false)
     examplelibs dep("org.jmonkeyengine:jme3-examples:$jmeVersion-$jmeVersionTag", false, true)
-    // Ant's junit task and the JUnit Platform launcher (matching the platform's JUnit 5.10.3),
-    // needed to run module unit tests via the NetBeans harness
+    // Ant's junit task, needed to run module unit tests via the NetBeans harness
     antJunit "org.apache.ant:ant-junit:1.10.15"
-    antJunit "org.junit.platform:junit-platform-launcher:1.10.3"
 }
 
 def dep(coords, javadoc = false, sources = false) {
