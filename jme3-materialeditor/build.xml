@@ -6,3 +6,8 @@
     <description>Builds, tests, and runs the project com.jme3.gde.materials.</description>
     <import file="nbproject/build-impl.xml"/>
 </project>
+
+    <target name="print-test-cp" depends="init,test-init">
+        <echo message="RUNCP=${test.unit.run.cp}"/>
+        <echo message="LIBCP=${test.unit.lib.cp}"/>
+    </target>
