@@ -5,4 +5,22 @@
 <project name="com.jme3.gde.materials" default="netbeans" basedir=".">
     <description>Builds, tests, and runs the project com.jme3.gde.materials.</description>
     <import file="nbproject/build-impl.xml"/>
+
+    <!--run unit tests in a forked VM with junit4 explicitly on the classpath: without it
+        Ant's junit task falls back to JUnit 3 and reports "No tests found" for every class-->
+    <target name="test" depends="test-build" if="exists.test.unit.src.dir">
+        <mkdir dir="${build.test.unit.results.dir}"/>
+        <junit showoutput="true" fork="true" forkmode="perBatch" failureproperty="tests.failed" errorproperty="tests.failed" filtertrace="${test.filter.trace}" tempdir="${build.test.unit.results.dir}">
+            <batchtest todir="${build.test.unit.results.dir}">
+                <fileset dir="${build.test.unit.classes.dir}" includes="**/*Test.class" excludes="${test.excludes}"/>
+            </batchtest>
+            <classpath>
+                <fileset dir="${netbeans.dest.dir}/platform/modules/ext" includes="junit-4*.jar,hamcrest-core*.jar"/>
+                <path refid="test.unit.run.cp"/>
+            </classpath>
+            <formatter type="brief" usefile="false"/>
+            <formatter type="xml"/>
+        </junit>
+        <fail if="tests.failed" unless="-do.continue.after.failing.tests">Some tests failed; see details above.</fail>
+    </target>
 </project>

@@ -28,6 +28,7 @@ configurations {
     optlibs
     testdatalibs
     examplelibs
+    antJunit
 }
 
 configurations.examplelibs {
@@ -69,6 +70,8 @@ dependencies {
     optlibs dep("com.github.stephengold:Wes:0.8.3", true, true)
     testdatalibs dep("org.jmonkeyengine:jme3-testdata:$jmeTestDataTag", false, false)
     examplelibs dep("org.jmonkeyengine:jme3-examples:$jmeVersion-$jmeVersionTag", false, true)
+    // Ant's junit task, needed to run module unit tests via the NetBeans harness
+    antJunit "org.apache.ant:ant-junit:1.10.15"
 }
 
 def dep(coords, javadoc = false, sources = false) {
@@ -658,6 +661,18 @@ tasks.register('run') {
     dependsOn buildSdk
     doLast {
         ant.ant(dir: ".", antfile: "build.xml", target: "run")
+    }
+}
+
+tasks.register('testSdk') {
+    dependsOn buildSdk
+    doLast {
+        // the harness invokes Ant's junit task, which is not part of Gradle's embedded Ant;
+        // defining it here makes it visible to the per-module <ant> sub-builds as well
+        def antJunitClasspath = configurations.antJunit.asPath
+        ant.taskdef(name: 'junit', classname: 'org.apache.tools.ant.taskdefs.optional.junit.JUnitTask', classpath: antJunitClasspath)
+        ant.taskdef(name: 'junitreport', classname: 'org.apache.tools.ant.taskdefs.optional.junit.XMLResultAggregator', classpath: antJunitClasspath)
+        ant.ant(dir: ".", antfile: "build.xml", target: "test")
     }
 }
 

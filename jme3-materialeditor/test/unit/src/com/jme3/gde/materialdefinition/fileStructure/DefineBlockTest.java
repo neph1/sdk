@@ -37,11 +37,11 @@ import com.jme3.gde.materialdefinition.fileStructure.leaves.VertexShaderFileBloc
 import com.jme3.util.blockparser.BlockLanguageParser;
 import com.jme3.util.blockparser.Statement;
 import java.util.List;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import org.junit.jupiter.api.Test;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertThrows;
+import static org.junit.Assert.assertTrue;
+import org.junit.Test;
 
 /**
  * Tests parsing of Defines rows in j3md files, including the older format
@@ -52,7 +52,7 @@ import org.junit.jupiter.api.Test;
 public class DefineBlockTest {
 
     private static Statement statement(int lineNumber, String line) {
-        return new Statement(lineNumber, line);
+        return new UberStatement(lineNumber, line);
     }
 
     @Test
