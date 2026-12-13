@@ -52,7 +52,7 @@ import org.junit.jupiter.api.Test;
 public class DefineBlockTest {
 
     private static Statement statement(int lineNumber, String line) {
-        return new Statement(lineNumber, line);
+        return new UberStatement(lineNumber, line);
     }
 
     @Test
