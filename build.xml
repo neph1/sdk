@@ -31,7 +31,10 @@
             <available file="${module_dir}/test" type="dir"/>
             <then>
                 <echo message="Running tests for ${module_dir}"/>
-                <ant antfile="build.xml" target="print-test-cp,test" inheritall="false" inheritrefs="false" dir="${module_dir}"/>
+                <ant antfile="build.xml" inheritall="false" inheritrefs="false" dir="${module_dir}">
+                    <target name="print-test-cp"/>
+                    <target name="test"/>
+                </ant>
             </then>
             <else>
                 <echo message="Skipping ${module_dir}, no test directory"/>
