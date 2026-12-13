@@ -71,7 +71,7 @@ public class MaterialEditorScrollTest {
                     
                     // The key test is that when components are added, the preferred size should grow
                     // For now, we just ensure the panel exists and can calculate a preferred size
-                    assertTrue(preferredSize != null, "Preferred size should not be null");
+                    assertTrue("Preferred size should not be null", preferredSize != null);
                     
                     // Add a dummy component to test that preferred size calculation works
                     editorPanel.add(new javax.swing.JLabel("Test"));
@@ -79,8 +79,8 @@ public class MaterialEditorScrollTest {
                     
                     Dimension newPreferredSize = editorPanel.getPreferredSize();
                     // Now it should have a non-zero size since we added a component
-                    assertTrue(newPreferredSize.width > 0 || newPreferredSize.height > 0, 
-                            "Preferred size should grow when components are added");
+                    assertTrue("Preferred size should grow when components are added",
+                            newPreferredSize.width > 0 || newPreferredSize.height > 0);
                     
                 } catch (NoSuchFieldException | IllegalAccessException ex) {
                     Exceptions.printStackTrace(ex);
